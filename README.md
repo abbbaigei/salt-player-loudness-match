@@ -145,4 +145,5 @@
 
 - 本项目以 [MIT License](LICENSE) 开源。
 - 本项目是非官方插件，与 Salt Player / SaltUI 的开发者无关联；相关名称与商标归其权利人所有。
+- 标题栏 caption 控件的调用方式参考了 [Sakana Prism](https://github.com/abbbaigei/sakana-prism) 的实现，相关第三方许可见 [THIRD-PARTY.md](THIRD-PARTY.md)。
 - 插件通过 Salt Player for Windows 1.20.0 的 Workshop Hook API 与内部接口工作；宿主升级后可能需要更新兼容层。请在遵守宿主软件用户协议的前提下使用。
