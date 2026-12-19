@@ -2,6 +2,8 @@
 
 > 让每一首歌，听起来一样响。
 
+![Loudness Match 宣传图](docs/promo-banner.png)
+
 GitHub 仓库：<https://github.com/abbbaigei/salt-player-loudness-match>  
 最新版下载：<https://github.com/abbbaigei/salt-player-loudness-match/releases/latest>  
 许可证：MIT
@@ -59,4 +61,4 @@ Loudness Match is an unofficial, MIT-licensed plugin for Salt Player for Windows
 
 ## 配图建议
 
-发帖时建议配两张自己截的图：状态栏图标特写、毛玻璃面板打开后的截图。截图前注意遮住账号名和个人曲库信息。
+仓库已附带一张 16:9 宣传图：`docs/promo-banner.png`，可直接作为帖子头图（源文件为 `docs/promo-banner.html`）。如果还要放真实界面截图，建议补充状态栏图标特写和毛玻璃面板截图；截图前注意遮住账号名和个人曲库信息。

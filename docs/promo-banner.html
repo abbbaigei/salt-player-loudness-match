@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Loudness Match — Promo</title>
+<style>
+  :root {
+    --white: #f5f8ff;
+    --blue: #66a9ff;
+    --font-cn: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --font-en: "Bahnschrift", "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 1600px;
+    height: 900px;
+    overflow: hidden;
+    background: #060911;
+  }
+  body {
+    font-family: var(--font-cn);
+    color: var(--white);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .canvas {
+    position: relative;
+    width: 1600px;
+    height: 900px;
+    overflow: hidden;
+    background:
+      radial-gradient(900px 680px at 86% 20%, rgba(69, 120, 255, 0.25), transparent 64%),
+      radial-gradient(860px 700px at 98% 92%, rgba(166, 85, 255, 0.18), transparent 68%),
+      radial-gradient(700px 620px at 2% 100%, rgba(39, 92, 255, 0.13), transparent 70%),
+      linear-gradient(135deg, #070a13 0%, #0a1020 46%, #111024 100%);
+  }
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse at 52% 46%, #000 0%, transparent 78%);
+    mask-image: radial-gradient(ellipse at 52% 46%, #000 0%, transparent 78%);
+    opacity: 0.8;
+  }
+  .noise {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.085;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='220'%20height='220'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.9'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'%20opacity='.65'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+  }
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    pointer-events: none;
+  }
+  .glow-a {
+    width: 680px;
+    height: 680px;
+    right: -160px;
+    top: -260px;
+    background: rgba(60, 108, 255, 0.22);
+  }
+  .glow-b {
+    width: 560px;
+    height: 560px;
+    right: 140px;
+    bottom: -300px;
+    background: rgba(174, 79, 255, 0.16);
+  }
+  .waves {
+    position: absolute;
+    inset: 0;
+    width: 1600px;
+    height: 900px;
+    pointer-events: none;
+  }
+  .content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    padding: 70px 80px 60px 88px;
+  }
+  .left {
+    flex: 0 0 840px;
+    width: 840px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+  }
+  .logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #6ca7ff 0%, #4c66ff 72%);
+    box-shadow:
+      0 16px 42px rgba(63, 108, 255, 0.46),
+      inset 0 1px 0 rgba(255, 255, 255, 0.58);
+  }
+  .logo svg {
+    width: 34px;
+    height: 34px;
+    color: #fff;
+  }
+  .brand-cn {
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .brand-en {
+    margin-top: 8px;
+    font-family: var(--font-en);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.31em;
+    color: rgba(177, 201, 255, 0.6);
+  }
+  .version {
+    padding: 8px 13px;
+    border: 1px solid rgba(161, 192, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(157, 186, 255, 0.06);
+    color: #c8d9ff;
+    font-family: var(--font-en);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 46px;
+    color: #8fb8ff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #67a8ff, rgba(103, 168, 255, 0));
+  }
+  h1 {
+    margin: 17px 0 0;
+    font-size: 98px;
+    line-height: 1.13;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  h1 .grad {
+    background: linear-gradient(100deg, #ffffff 0%, #bad6ff 54%, #7ea8ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lead {
+    margin: 24px 0 0;
+    max-width: 800px;
+    color: rgba(217, 228, 252, 0.78);
+    font-size: 20px;
+    line-height: 1.82;
+    letter-spacing: 0.008em;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 27px;
+    max-width: 800px;
+  }
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.055);
+    color: #dce7ff;
+    font-size: 15px;
+    line-height: 1;
+    white-space: nowrap;
+    backdrop-filter: blur(12px);
+  }
+  .chip::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: #67a8ff;
+    box-shadow: 0 0 12px rgba(103, 168, 255, 0.9);
+  }
+  .footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .repo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd8f5;
+    font-family: var(--font-en);
+    font-size: 17px;
+    letter-spacing: 0.01em;
+  }
+  .repo svg {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    color: #cbd8f5;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(189, 204, 234, 0.54);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .meta .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(189, 204, 234, 0.31);
+  }
+  .right {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  .halo {
+    position: absolute;
+    right: -170px;
+    top: 50%;
+    width: 750px;
+    height: 750px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79, 131, 255, 0.27) 0%, rgba(122, 86, 255, 0.12) 36%, rgba(0, 0, 0, 0) 68%);
+    filter: blur(18px);
+    pointer-events: none;
+  }
+  .orbit {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .orbit-one {
+    width: 548px;
+    height: 548px;
+    right: -34px;
+    border: 1px solid rgba(129, 168, 255, 0.14);
+  }
+  .orbit-two {
+    width: 690px;
+    height: 690px;
+    right: -108px;
+    border: 1px solid rgba(129, 168, 255, 0.08);
+  }
+  .stage {
+    position: relative;
+    z-index: 2;
+    width: 592px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .entry-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+    padding: 10px 14px;
+    border: 1px solid rgba(156, 187, 255, 0.2);
+    border-radius: 14px;
+    background: rgba(17, 21, 36, 0.5);
+    color: #d4e3ff;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.2);
+  }
+  .entry-chip svg {
+    width: 21px;
+    height: 21px;
+    color: #67a8ff;
+  }
+  .panel-wrap {
+    position: relative;
+    width: 460px;
+  }
+  .panel {
+    position: relative;
+    isolation: isolate;
+    width: 460px;
+    padding: 25px 27px 23px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 29px;
+    background: linear-gradient(160deg, rgba(38, 43, 64, 0.66), rgba(14, 17, 29, 0.8));
+    box-shadow:
+      0 38px 100px rgba(0, 0, 0, 0.52),
+      0 0 0 1px rgba(255, 255, 255, 0.025) inset,
+      0 0 90px rgba(76, 126, 255, 0.14);
+    backdrop-filter: blur(28px) saturate(135%);
+  }
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(390px 160px at 0% 0%, rgba(255, 255, 255, 0.1), transparent 72%);
+    pointer-events: none;
+  }
+  .p-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .p-title {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .p-on {
+    color: #67acff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .p-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+    color: rgba(211, 223, 246, 0.58);
+    font-size: 14px;
+  }
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #67acff;
+    box-shadow: 0 0 12px rgba(103, 172, 255, 0.9);
+  }
+  .songs {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 19px;
+  }
+  .song {
+    display: grid;
+    grid-template-columns: 42px 1fr auto;
+    column-gap: 10px;
+    align-items: baseline;
+  }
+  .song .tag {
+    color: rgba(198, 211, 240, 0.43);
+    font-size: 14px;
+  }
+  .song .name {
+    color: rgba(247, 249, 255, 0.9);
+    font-size: 17px;
+  }
+  .song .value {
+    color: rgba(194, 209, 241, 0.64);
+    font-family: var(--font-en);
+    font-size: 15px;
+    letter-spacing: 0.015em;
+  }
+  .p-divider {
+    height: 1px;
+    margin: 19px 0 9px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 38px;
+    color: #e2e9f8;
+    font-size: 17px;
+  }
+  .switch {
+    position: relative;
+    width: 46px;
+    height: 27px;
+    flex: 0 0 46px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #9e6cff, #e17bff);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+      0 0 18px rgba(198, 110, 255, 0.24);
+  }
+  .switch .knob {
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+  .boost-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+  .boost-label {
+    color: rgba(225, 233, 250, 0.84);
+    font-size: 15px;
+  }
+  .boost-label b {
+    color: #fff;
+    font-family: var(--font-en);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .mini-buttons {
+    display: flex;
+    gap: 6px;
+  }
+  .mini-buttons span {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #b278ff, #db8cff);
+    color: #fff;
+    font-family: var(--font-en);
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 6px 16px rgba(180, 103, 255, 0.2);
+  }
+  .p-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .p-button {
+    padding: 10px 15px;
+    border: 1px solid rgba(218, 160, 255, 0.26);
+    border-radius: 999px;
+    background: rgba(209, 135, 255, 0.14);
+    color: #f1e6ff;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .p-button.primary {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: linear-gradient(145deg, #b875ff, #d88bff);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(187, 105, 255, 0.24);
+  }
+  .gain-chip {
+    position: absolute;
+    left: -124px;
+    top: 190px;
+    width: 112px;
+    padding: 14px 12px 12px;
+    border: 1px solid rgba(125, 164, 255, 0.24);
+    border-radius: 20px;
+    background: linear-gradient(155deg, rgba(37, 44, 72, 0.7), rgba(15, 18, 32, 0.62));
+    box-shadow:
+      0 22px 60px rgba(0, 0, 0, 0.36),
+      0 0 42px rgba(78, 128, 255, 0.13);
+    backdrop-filter: blur(24px);
+    text-align: center;
+    transform: rotate(-4deg);
+    z-index: 3;
+  }
+  .gain-number {
+    color: #fff;
+    font-family: var(--font-en);
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+  .gain-number span {
+    margin-left: 2px;
+    color: #8fb9ff;
+    font-size: 15px;
+    font-weight: 400;
+  }
+  .gain-caption {
+    margin-top: 7px;
+    color: rgba(203, 216, 244, 0.63);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+  .stage-note {
+    margin-top: 14px;
+    color: rgba(195, 211, 244, 0.54);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    align-self: flex-end;
+  }
+  .defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <symbol id="speaker" viewBox="0 0 24 24">
+    <path d="M3 9h4l4-4v14l-4-4H3z" fill="currentColor"/>
+    <path d="M14.5 8.5a5 5 0 0 1 0 7M17.1 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="github" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/>
+  </symbol>
+</svg>
+
+<div class="canvas">
+  <div class="grid"></div>
+  <div class="noise"></div>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <svg class="waves" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#4f82ff" stop-opacity="0"/>
+        <stop offset="0.58" stop-color="#6d9bff" stop-opacity="0.32"/>
+        <stop offset="1" stop-color="#d08cff" stop-opacity="0.17"/>
+      </linearGradient>
+    </defs>
+    <path d="M-40 650 C 170 585 330 735 540 690 S 850 610 1060 655 S 1430 735 1640 640" fill="none" stroke="url(#waveGrad)" stroke-width="2"/>
+    <path d="M-40 715 C 180 660 330 825 555 760 S 870 700 1080 736 S 1445 800 1640 716" fill="none" stroke="url(#waveGrad)" stroke-width="1.4" opacity="0.62"/>
+    <path d="M-40 785 C 170 720 350 880 570 825 S 875 760 1105 798 S 1450 865 1640 777" fill="none" stroke="url(#waveGrad)" stroke-width="1" opacity="0.38"/>
+  </svg>
+
+  <main class="content">
+    <section class="left">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="logo">
+            <svg viewBox="0 0 24 24"><use href="#speaker"></use></svg>
+          </div>
+          <div>
+            <div class="brand-cn">响度匹配</div>
+            <div class="brand-en">LOUDNESS MATCH</div>
+          </div>
+        </div>
+        <div class="version">v1.0.4</div>
+      </div>
+
+      <div class="eyebrow">SALT PLAYER FOR WINDOWS 插件</div>
+      <h1>让每一首歌，<br><span class="grad">听起来一样响。</span></h1>
+      <p class="lead">以第一首歌为基准，EBU R128 自动测量每一首的综合响度，<br>并逐曲对齐回放增益。峰值保护、分析缓存、标签兜底，全在本地完成。</p>
+
+      <div class="chips">
+        <span class="chip">EBU R128</span>
+        <span class="chip">自动回放增益</span>
+        <span class="chip">峰值保护</span>
+        <span class="chip">±12 dB 上限</span>
+        <span class="chip">毛玻璃面板</span>
+      </div>
+
+      <div class="footer">
+        <div class="repo">
+          <svg viewBox="0 0 24 24"><use href="#github"></use></svg>
+          <span>github.com/abbbaigei/salt-player-loudness-match</span>
+        </div>
+        <div class="meta">
+          <span>MIT License</span>
+          <span class="dot"></span>
+          <span>非官方插件</span>
+          <span class="dot"></span>
+          <span>SPW 1.20.0 · Windows x64</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="halo"></div>
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+
+      <div class="stage">
+        <div class="entry-chip">
+          <svg viewBox="0 0 24 24"><use href="#speaker"></use></svg>
+          <span>状态栏入口</span>
+        </div>
+
+        <div class="panel-wrap">
+          <div class="panel">
+            <div class="p-head">
+              <span class="p-title">响度匹配</span>
+              <span class="p-on">已启用</span>
+            </div>
+            <div class="p-status"><span class="status-dot"></span><span>已对齐</span></div>
+
+            <div class="songs">
+              <div class="song">
+                <span class="tag">基准</span>
+                <span class="name">示例曲目 A</span>
+                <span class="value">−14.0 LUFS</span>
+              </div>
+              <div class="song">
+                <span class="tag">当前</span>
+                <span class="name">示例曲目 B</span>
+                <span class="value">−10.5 LUFS</span>
+              </div>
+            </div>
+
+            <div class="p-divider"></div>
+
+            <div class="toggle-row">
+              <span>启用</span>
+              <span class="switch"><span class="knob"></span></span>
+            </div>
+            <div class="toggle-row">
+              <span>峰值保护</span>
+              <span class="switch"><span class="knob"></span></span>
+            </div>
+
+            <div class="boost-row">
+              <span class="boost-label">最大提升 <b>12.0 dB</b></span>
+              <span class="mini-buttons"><span>-1</span><span>+1</span></span>
+            </div>
+
+            <div class="p-buttons">
+              <span class="p-button primary">设为基准</span>
+              <span class="p-button">清除基准</span>
+              <span class="p-button">重新分析</span>
+              <span class="p-button">关闭</span>
+            </div>
+          </div>
+
+          <div class="gain-chip">
+            <div class="gain-number">−3.5<span>dB</span></div>
+            <div class="gain-caption">自动增益</div>
+          </div>
+        </div>
+
+        <div class="stage-note">界面示意 · 示例数据</div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

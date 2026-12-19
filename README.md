@@ -10,6 +10,8 @@
 
 [GitHub 仓库](https://github.com/abbbaigei/salt-player-loudness-match) · [下载最新版](https://github.com/abbbaigei/salt-player-loudness-match/releases/latest) · [宣传文案](PROMO.md) · [MIT License](LICENSE)
 
+![响度匹配 Loudness Match 宣传图](docs/promo-banner.png)
+
 ## 功能
 
 - 把本次会话播放的第一首歌作为“基准”，用 **EBU R128 / BS.1770-4** 测量整首歌的综合响度（LUFS）和采样峰值：
