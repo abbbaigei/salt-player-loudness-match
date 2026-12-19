@@ -1,0 +1,82 @@
+{
+  "configs": [
+    {
+      "title": "响度匹配",
+      "config": "config.json",
+      "preferences": [
+        {
+          "type": "switch",
+          "key": "enabled",
+          "title": "启用响度匹配",
+          "summary": "启用后由本插件接管每曲增益：第一首歌为基准，后续歌曲自动对齐到同一响度。",
+          "default_value": true
+        },
+        {
+          "type": "seekbar",
+          "key": "max_boost",
+          "title": "最大提升 (dB)",
+          "default_value": 12.0,
+          "min": 0.0,
+          "max": 18.0
+        },
+        {
+          "type": "seekbar",
+          "key": "max_cut",
+          "title": "最大衰减 (dB)",
+          "default_value": 12.0,
+          "min": 0.0,
+          "max": 24.0
+        },
+        {
+          "type": "switch",
+          "key": "peak_protection",
+          "title": "峰值保护",
+          "summary": "限制增益，使歌曲峰值不超过 0 dBFS，避免削波。",
+          "default_value": true
+        },
+        {
+          "type": "switch",
+          "key": "reset_base_on_start",
+          "title": "启动时重置基准",
+          "summary": "每次启用插件时清空基准，下一首播放的歌曲将成为新基准。",
+          "default_value": true
+        },
+        {
+          "type": "button",
+          "title": "把当前歌曲设为基准",
+          "summary": "以当前播放歌曲的响度作为所有歌曲的目标。",
+          "arrow_type": "none",
+          "on_click": "com.bluefish.spw.loudness.ConfigActions.setCurrentAsBase"
+        },
+        {
+          "type": "button",
+          "title": "清除基准",
+          "summary": "清除当前基准；下一首播放的歌曲将成为新基准。",
+          "arrow_type": "none",
+          "on_click": "com.bluefish.spw.loudness.ConfigActions.clearBase"
+        },
+        {
+          "type": "button",
+          "title": "重新分析当前歌曲",
+          "summary": "丢弃当前歌曲的缓存并重新测量响度。",
+          "arrow_type": "none",
+          "on_click": "com.bluefish.spw.loudness.ConfigActions.reanalyzeCurrent"
+        },
+        {
+          "type": "button",
+          "title": "显示当前状态",
+          "summary": "以提示形式显示基准歌曲与当前歌曲的响度和增益。",
+          "arrow_type": "none",
+          "on_click": "com.bluefish.spw.loudness.ConfigActions.showStatus"
+        },
+        {
+          "type": "button",
+          "title": "打开响度面板",
+          "summary": "在播放栏打开响度匹配的 SaltUI 面板。",
+          "arrow_type": "none",
+          "on_click": "com.bluefish.spw.loudness.ConfigActions.openPanel"
+        }
+      ]
+    }
+  ]
+}
