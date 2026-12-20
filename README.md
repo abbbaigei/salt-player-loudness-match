@@ -8,7 +8,7 @@
 
 适用：Salt Player for Windows 1.20.0（Steam，Windows x64，Workshop API 0.1.0-dev25 实测通过）。
 
-[GitHub 仓库](https://github.com/abbbaigei/salt-player-loudness-match) · [下载最新版](https://github.com/abbbaigei/salt-player-loudness-match/releases/latest) · [宣传文案](PROMO.md) · [MIT License](LICENSE)
+[GitHub 仓库](https://github.com/abbbaigei/salt-player-loudness-match) · [下载最新版](https://github.com/abbbaigei/salt-player-loudness-match/releases/latest) · [宣传文案](PROMO.md) · [Steam 简介](STEAM_WORKSHOP.md) · [MIT License](LICENSE)
 
 ![响度匹配 Loudness Match 宣传图](docs/promo-banner.png)
 
