@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "com.bluefish.spw"
-version = "1.0.4"
+version = "1.0.5"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_25
@@ -68,10 +68,11 @@ tasks.register<JavaExec>("probe") {
 spmod {
     PluginClass = "com.bluefish.spw.loudness.MainPlugin"
     PluginId = "com.bluefish.spw.loudness"
-    PluginVersion = "1.0.4"
+    PluginVersion = "1.0.5"
     PluginProvider = "BlueFish"
     PluginName = "响度匹配 Loudness Match"
     PluginDescription = "以播放的第一首歌为基准，自动测量后续歌曲响度并应用增益，使每首歌保持同一音量；播放栏徽章与设置面板使用 SaltUI。"
+    PluginOpenSourceUrl = "https://github.com/abbbaigei/salt-player-loudness-match"
     PluginHasConfig = true
     PluginPermissions = listOf(PluginPermission.CLASS_TRANSFORM, PluginPermission.LIBRARY_READ)
 }

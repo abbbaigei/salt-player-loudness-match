@@ -4,7 +4,7 @@
 
 *An unofficial loudness matching / ReplayGain plugin for Salt Player for Windows.*
 
-版本 1.0.4 · 插件 ID `com.bluefish.spw.loudness` · 作者 [BlueFish](https://github.com/abbbaigei)
+版本 1.0.5 · 插件 ID `com.bluefish.spw.loudness` · 作者 [BlueFish](https://github.com/abbbaigei)
 
 适用：Salt Player for Windows 1.20.0（Steam，Windows x64，Workshop API 0.1.0-dev25 实测通过）。
 
@@ -85,10 +85,15 @@
 - SaltUI `io.github.moriafly:salt-ui-desktop:3.1.0`、`salt-core-desktop:3.1.0`、`salt-adaptive-window-desktop:3.1.0` 与 Haze 2.2.0（`haze-jvm`、`haze-blur-jvm`、`haze-blur-materials-jvm`）为 compileOnly，运行时使用宿主自带版本。
 - Workshop API / Gradle 插件：`0.1.0-dev22`（首次构建需要联网解析 JitPack）。
 - 命令：在项目根目录运行 `.\gradlew.bat plugin`。
-- 产物：`build/libs/plugin-com.bluefish.spw.loudness-1.0.4.spmod`。
+- 产物：`build/libs/plugin-com.bluefish.spw.loudness-1.0.5.spmod`。
 - 独立分析探针：`.\gradlew.bat probe -PprobeArgs="<音频文件>|<音频文件>"`（验证响度算法用）。
 
 ## 测试记录
+
+### 1.0.5 开源链接元数据
+
+- `spmod` 构建配置新增 `PluginOpenSourceUrl`，生成的清单包含 `Plugin-Open-Source-Url: https://github.com/abbbaigei/salt-player-loudness-match`。
+- 功能与 1.0.4 相同；该版本主要用于更新 Steam 创意工坊包中的元数据。已发布的 1.0.4 条目需要重新上传/更新为 1.0.5，插件菜单中的“开源链接”才会读取到该地址。
 
 ### 1.0.4 状态栏入口
 

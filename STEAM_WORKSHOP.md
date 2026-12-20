@@ -24,7 +24,7 @@
 
 它会把本次播放的第一首歌作为响度基准，使用 EBU R128 / BS.1770-4 风格测量后续每首歌的综合响度，并自动应用回放增益。默认还会开启峰值保护，避免增益把歌曲推过削波点。
 
-[b]当前版本：[/b]v1.0.4
+[b]当前版本：[/b]v1.0.5
 [b]适用：[/b]Salt Player for Windows 1.20.0（Steam / Windows x64）
 [b]开源：[/b]MIT License · 非官方插件
 
@@ -85,14 +85,17 @@
 更新下载：
 [url=https://github.com/abbbaigei/salt-player-loudness-match/releases/latest]GitHub Releases[/url]
 
+在 Salt Player 的插件管理器里，也可以通过「开源链接」直接打开仓库。
+
 [hr]
-[i]Loudness Match 1.0.4 · 让每一首歌，听起来一样响。[/i]
+[i]Loudness Match 1.0.5 · 让每一首歌，听起来一样响。[/i]
 ```
 
 ## 更新说明（Change Notes，可选）
 
 ```text
-v1.0.4
+v1.0.5
+- 插件清单加入开源链接元数据
 - 自动响度匹配、峰值保护、分析缓存与标签兜底
 - 毛玻璃面板与顶部状态栏入口
 ```
@@ -113,4 +116,4 @@ v1.0.4
 
 - 这份文案假设插件会发布到 Salt Player 的 Steam 创意工坊。如果暂时只在 GitHub Releases 分发，把“在 Steam 创意工坊订阅本插件”改成下载 `.spmod` 后导入即可。
 - `[h1]` / `[h2]` 在 Steam 的 BBCode 中通常可用；如果某个页面不显示这些标题标签，把标题行改成 `[b]...[/b]`。
-- 当前文案对应 v1.0.4。以后升级版本时，请同步修改版本号、更新说明和截图。
+- 当前文案对应 v1.0.5。以后升级版本时，请同步修改版本号、更新说明和截图。
